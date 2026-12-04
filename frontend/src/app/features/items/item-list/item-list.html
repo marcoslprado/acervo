@@ -1,0 +1,13 @@
+<section>
+  <h2>{{ title() }}</h2>
+
+  @if (items().length === 0) {
+    <p class="empty">Nada por aqui ainda.</p>
+  } @else {
+    <div class="grid">
+      @for (item of items(); track item.id) {
+        <app-item-card [item]="item" (favoriteToggled)="toggleFavorite($event)" />
+      }
+    </div>
+  }
+</section>

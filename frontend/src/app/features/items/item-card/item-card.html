@@ -1,0 +1,25 @@
+<article class="card">
+  <header>
+    <span class="badge">{{ typeLabels[item().type] }}</span>
+    <button
+      type="button"
+      class="fav"
+      [class.active]="item().favorite"
+      [attr.aria-pressed]="item().favorite"
+      aria-label="Favoritar"
+      (click)="favoriteToggled.emit(item().id)"
+    >
+      {{ item().favorite ? '♥' : '♡' }}
+    </button>
+  </header>
+
+  <h3>{{ item().title }}</h3>
+  <p class="meta">{{ item().creator }} · {{ item().year }}</p>
+
+  <footer>
+    <span class="status">{{ statusLabels[item().status] }}</span>
+    @if (item().rating; as rating) {
+      <span class="stars" [attr.aria-label]="'Nota ' + rating + ' de 5'">{{ stars(rating) }}</span>
+    }
+  </footer>
+</article>
