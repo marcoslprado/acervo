@@ -68,3 +68,17 @@ input.ng-invalid.ng-touched {
 .primary:hover {
   background: #3730a3;
 }
+
+.actions {
+  align-items: center;
+  gap: 1rem;
+}
+
+.cancel {
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.cancel:hover {
+  text-decoration: underline;
+}

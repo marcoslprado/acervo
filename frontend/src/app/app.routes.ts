@@ -34,5 +34,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/items/item-form/item-form').then((m) => m.ItemForm),
     title: 'Novo item · Acervo',
   },
+  {
+    // `:id` é um parâmetro de rota; com withComponentInputBinding chega ao componente como input `id`.
+    path: 'item/:id/editar',
+    loadComponent: () => import('./features/items/item-form/item-form').then((m) => m.ItemForm),
+    title: 'Editar item · Acervo',
+  },
   { path: '**', redirectTo: 'colecao' },
 ];

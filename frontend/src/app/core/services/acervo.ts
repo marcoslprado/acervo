@@ -32,6 +32,19 @@ export class Acervo {
     return item;
   }
 
+  getById(id: number): MediaItem | undefined {
+    return this._items().find((i) => i.id === id);
+  }
+
+  /** Substitui os dados do item, mantendo o id. Chaves com `undefined` limpam o campo (ex.: rating). */
+  update(id: number, data: Omit<MediaItem, 'id'>): void {
+    this._items.update((items) => items.map((item) => (item.id === id ? { ...item, ...data } : item)));
+  }
+
+  remove(id: number): void {
+    this._items.update((items) => items.filter((item) => item.id !== id));
+  }
+
   toggleFavorite(id: number): void {
     this._items.update((items) =>
       items.map((item) => (item.id === id ? { ...item, favorite: !item.favorite } : item)),

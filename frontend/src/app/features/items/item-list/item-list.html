@@ -6,7 +6,9 @@
   } @else {
     <div class="grid">
       @for (item of items(); track item.id) {
-        <app-item-card [item]="item" (favoriteToggled)="toggleFavorite($event)" />
+        <app-item-card [item]="item" (favoriteToggled)="toggleFavorite($event)"
+          (deleteRequested)="delete($event)"
+        />
       }
     </div>
   }

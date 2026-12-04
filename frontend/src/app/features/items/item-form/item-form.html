@@ -1,5 +1,5 @@
 <section>
-  <h2>Novo item</h2>
+  <h2>{{ isEdit() ? 'Editar item' : 'Novo item' }}</h2>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <label>
@@ -67,6 +67,7 @@
     </label>
 
     <div class="actions">
+      <a class="cancel" routerLink="/colecao">Cancelar</a>
       <button type="submit" class="primary">Salvar</button>
     </div>
   </form>

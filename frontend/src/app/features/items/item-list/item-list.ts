@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { MediaItem } from '../../../core/models/media-item';
 import { Acervo } from '../../../core/services/acervo';
 import { ItemCard } from '../item-card/item-card';
 
@@ -31,5 +32,11 @@ export class ItemList {
 
   protected toggleFavorite(id: number): void {
     this.acervo.toggleFavorite(id);
+  }
+
+  protected delete(item: MediaItem): void {
+    if (confirm(`Excluir "${item.title}"? Esta ação não pode ser desfeita.`)) {
+      this.acervo.remove(item.id);
+    }
   }
 }

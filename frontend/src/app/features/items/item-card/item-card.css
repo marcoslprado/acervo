@@ -63,3 +63,29 @@ footer {
   color: #f59e0b;
   letter-spacing: 0.1em;
 }
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+.action {
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #4338ca;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.action.danger {
+  color: #e11d48;
+}

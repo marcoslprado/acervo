@@ -22,4 +22,9 @@
       <span class="stars" [attr.aria-label]="'Nota ' + rating + ' de 5'">{{ stars(rating) }}</span>
     }
   </footer>
+
+  <div class="actions">
+    <a class="action" [routerLink]="['/item', item().id, 'editar']">Editar</a>
+    <button type="button" class="action danger" (click)="deleteRequested.emit(item())">Excluir</button>
+  </div>
 </article>

@@ -1,7 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, input, OnInit } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   MEDIA_STATUS_LABELS,
   MEDIA_TYPE_LABELS,
@@ -17,12 +17,20 @@ const ROUTE_BY_STATUS: Record<MediaStatus, string> = {
 };
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-item-form',
   styleUrl: './item-form.css',
   templateUrl: './item-form.html',
 })
-export class ItemForm {
+export class ItemForm implements OnInit {
+  /**
+   * Parâmetro `:id` da rota de edição (chega como texto). Sem ele, o formulário cria um item novo.
+   * Um único componente atende às duas rotas: /novo e /item/:id/editar.
+   */
+  readonly id = input<string>();
+  protected readonly isEdit = computed(() => this.id() !== undefined);
+  private editingId: number | null = null;
+
   private readonly fb = inject(FormBuilder);
   private readonly acervo = inject(Acervo);
   private readonly router = inject(Router);
@@ -53,6 +61,24 @@ export class ItemForm {
     this.updateRatingState(this.form.controls.status.value);
   }
 
+  ngOnInit(): void {
+    const rawId = this.id();
+    if (rawId === undefined) return;
+
+    const item = this.acervo.getById(Number(rawId));
+    if (!item) {
+      this.router.navigateByUrl('/colecao');
+      return;
+    }
+
+    this.editingId = item.id;
+    this.form.patchValue({
+      ...item,
+      review: item.review ?? '',
+      rating: item.rating ?? this.form.controls.rating.value,
+    });
+  }
+
   protected submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -60,14 +86,18 @@ export class ItemForm {
     }
 
     const { rating, title, creator, review, ...rest } = this.form.getRawValue();
-    const item = this.acervo.add({
+    const data = {
       ...rest,
       title: title.trim(),
       creator: creator.trim(),
       review: review.trim() || undefined,
       rating: rest.status === 'completed' ? rating : undefined,
-    });
-    this.router.navigateByUrl(ROUTE_BY_STATUS[item.status]);
+    };
+
+    if (this.editingId === null) this.acervo.add(data);
+    else this.acervo.update(this.editingId, data);
+
+    this.router.navigateByUrl(ROUTE_BY_STATUS[data.status]);
   }
 
   protected error(name: 'title' | 'creator' | 'year'): string | null {
