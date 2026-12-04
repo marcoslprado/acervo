@@ -20,8 +20,17 @@ export class Acervo {
   readonly items = this._items.asReadonly();
 
   readonly completed = computed(() => this._items().filter((i) => i.status === 'completed'));
+  readonly inProgress = computed(() => this._items().filter((i) => i.status === 'in-progress'));
   readonly wishlist = computed(() => this._items().filter((i) => i.status === 'wishlist'));
   readonly favorites = computed(() => this._items().filter((i) => i.favorite));
+
+  /** Cria um item novo. O id é gerado aqui; com a API, quem gera será o banco. */
+  add(data: Omit<MediaItem, 'id'>): MediaItem {
+    const id = Math.max(0, ...this._items().map((i) => i.id)) + 1;
+    const item: MediaItem = { ...data, id };
+    this._items.update((items) => [...items, item]);
+    return item;
+  }
 
   toggleFavorite(id: number): void {
     this._items.update((items) =>

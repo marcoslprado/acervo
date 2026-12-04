@@ -20,6 +20,6 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.brand')?.textContent).toContain('Acervo');
-    expect(el.querySelectorAll('nav a').length).toBe(3);
+    expect(el.querySelectorAll('nav a').length).toBe(4);
   });
 });

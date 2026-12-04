@@ -35,6 +35,16 @@ nav a.active {
   background: rgb(255 255 255 / 0.2);
 }
 
+.new {
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  color: #1e1b4b;
+  text-decoration: none;
+  background: #c7d2fe;
+  border-radius: 8px;
+}
+
 main {
   max-width: 1100px;
   margin: 0 auto;

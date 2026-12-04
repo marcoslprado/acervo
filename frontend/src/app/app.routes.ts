@@ -4,12 +4,18 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'colecao' },
   // loadComponent = lazy loading: o código da página só é baixado quando a rota é aberta.
   // `data.view` chega ao componente como input `view` (withComponentInputBinding).
-  // Assim a mesma página serve às três rotas, mudando só o recorte exibido.
+  // Assim a mesma página serve às quatro rotas, mudando só o recorte exibido.
   {
     path: 'colecao',
     loadComponent: () => import('./features/items/item-list/item-list').then((m) => m.ItemList),
     data: { view: 'completed' },
     title: 'Minha coleção · Acervo',
+  },
+  {
+    path: 'em-andamento',
+    loadComponent: () => import('./features/items/item-list/item-list').then((m) => m.ItemList),
+    data: { view: 'inProgress' },
+    title: 'Em andamento · Acervo',
   },
   {
     path: 'quero-ver',
@@ -22,6 +28,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/items/item-list/item-list').then((m) => m.ItemList),
     data: { view: 'favorites' },
     title: 'Favoritos · Acervo',
+  },
+  {
+    path: 'novo',
+    loadComponent: () => import('./features/items/item-form/item-form').then((m) => m.ItemForm),
+    title: 'Novo item · Acervo',
   },
   { path: '**', redirectTo: 'colecao' },
 ];

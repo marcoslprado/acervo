@@ -1,0 +1,73 @@
+<section>
+  <h2>Novo item</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Tipo
+      <select formControlName="type">
+        @for (t of types; track t[0]) {
+          <option [value]="t[0]">{{ t[1] }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Título
+      <input type="text" formControlName="title" autocomplete="off" />
+      @if (error('title'); as msg) {
+        <span class="error" role="alert">{{ msg }}</span>
+      }
+    </label>
+
+    <label>
+      Autor / Diretor / Criador
+      <input type="text" formControlName="creator" autocomplete="off" />
+      @if (error('creator'); as msg) {
+        <span class="error" role="alert">{{ msg }}</span>
+      }
+    </label>
+
+    <label>
+      Ano
+      <input type="number" formControlName="year" />
+      @if (error('year'); as msg) {
+        <span class="error" role="alert">{{ msg }}</span>
+      }
+    </label>
+
+    <label>
+      Status
+      <select formControlName="status">
+        @for (s of statuses; track s[0]) {
+          <option [value]="s[0]">{{ s[1] }}</option>
+        }
+      </select>
+    </label>
+
+    @if (showRating()) {
+      <label>
+        Nota
+        <select formControlName="rating">
+          @for (r of ratings; track r) {
+            <!-- [ngValue] mantém o valor como número (com [value] viraria texto). -->
+            <option [ngValue]="r">{{ r }} {{ r === 1 ? 'estrela' : 'estrelas' }}</option>
+          }
+        </select>
+      </label>
+    }
+
+    <label>
+      Resenha (opcional)
+      <textarea formControlName="review" rows="4"></textarea>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" formControlName="favorite" />
+      Marcar como favorito
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="primary">Salvar</button>
+    </div>
+  </form>
+</section>
